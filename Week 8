@@ -1,0 +1,23 @@
+from random import *
+
+name_list = ["Luffy", "Zoro","Nami", "Ussop", "Sanji", "Chopper", "Robin", "Franky", "Jinbei"]
+
+new_list = []
+
+while len(name_list) > 0 :
+    num = randint(0, len(name_list) -1)
+
+    nameswap = name_list[num]
+    new_list.append(nameswap)
+    name_list.remove(nameswap)
+
+sentence = "" 
+for x in range(len(new_list)):
+    if x == len(new_list) - 1: 
+        sentence = f"{sentence}{new_list[x]}."
+    elif x == len(new_list) - 2: 
+        sentence = f"{sentence}{new_list[x]} and "
+    else:
+        sentence = f"{sentence}{new_list[x]}, "
+
+print(sentence)
